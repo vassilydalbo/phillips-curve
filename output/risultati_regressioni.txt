@@ -1,0 +1,172 @@
+==============================================================================
+ANALISI CURVA DI PHILLIPS — USA 1948-2023
+==============================================================================
+
+Campione: 1948-01-01 → 2026-01-01
+Osservazioni effettive (post-lag): 924
+
+──────────────────────────────────────────────────────────────────────────────
+1. OLS BASE — Phillips originale
+──────────────────────────────────────────────────────────────────────────────
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:             inflazione   R-squared:                       0.006
+Model:                            OLS   Adj. R-squared:                  0.005
+Method:                 Least Squares   F-statistic:                    0.5610
+Date:                Mon, 04 May 2026   Prob (F-statistic):              0.454
+Time:                        13:15:18   Log-Likelihood:                -2271.5
+No. Observations:                 924   AIC:                             4547.
+Df Residuals:                     922   BIC:                             4557.
+Df Model:                           1                                         
+Covariance Type:                  HAC                                         
+==================================================================================
+                     coef    std err          z      P>|z|      [0.025      0.975]
+----------------------------------------------------------------------------------
+const              2.7281      0.914      2.984      0.003       0.936       4.520
+disoccupazione     0.1296      0.173      0.749      0.454      -0.209       0.469
+==============================================================================
+Omnibus:                      217.472   Durbin-Watson:                   0.023
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              453.780
+Skew:                           1.320   Prob(JB):                     2.90e-99
+Kurtosis:                       5.194   Cond. No.                         21.3
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 12 lags and without small sample correction
+
+──────────────────────────────────────────────────────────────────────────────
+2. OLS AUMENTATA — con inflazione laggata
+──────────────────────────────────────────────────────────────────────────────
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:             inflazione   R-squared:                       0.389
+Model:                            OLS   Adj. R-squared:                  0.387
+Method:                 Least Squares   F-statistic:                     16.12
+Date:                Mon, 04 May 2026   Prob (F-statistic):           1.32e-07
+Time:                        13:15:18   Log-Likelihood:                -2046.9
+No. Observations:                 924   AIC:                             4100.
+Df Residuals:                     921   BIC:                             4114.
+Df Model:                           2                                         
+Covariance Type:                  HAC                                         
+====================================================================================
+                       coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------------
+const                2.2952      0.756      3.038      0.002       0.814       3.776
+disoccupazione      -0.1892      0.123     -1.534      0.125      -0.431       0.053
+inflazione_lag12     0.6363      0.112      5.677      0.000       0.417       0.856
+==============================================================================
+Omnibus:                       94.843   Durbin-Watson:                   0.071
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              369.473
+Skew:                           0.415   Prob(JB):                     5.89e-81
+Kurtosis:                       5.985   Cond. No.                         25.5
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 12 lags and without small sample correction
+
+──────────────────────────────────────────────────────────────────────────────
+3. PRE-1980 (aumentata)
+──────────────────────────────────────────────────────────────────────────────
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:             inflazione   R-squared:                       0.288
+Model:                            OLS   Adj. R-squared:                  0.284
+Method:                 Least Squares   F-statistic:                     5.695
+Date:                Mon, 04 May 2026   Prob (F-statistic):            0.00366
+Time:                        13:15:18   Log-Likelihood:                -909.32
+No. Observations:                 372   AIC:                             1825.
+Df Residuals:                     369   BIC:                             1836.
+Df Model:                           2                                         
+Covariance Type:                  HAC                                         
+====================================================================================
+                       coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------------
+const                2.2139      1.637      1.352      0.176      -0.994       5.422
+disoccupazione      -0.1240      0.320     -0.387      0.699      -0.751       0.503
+inflazione_lag12     0.5914      0.182      3.253      0.001       0.235       0.948
+==============================================================================
+Omnibus:                       18.400   Durbin-Watson:                   0.049
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               38.805
+Skew:                           0.232   Prob(JB):                     3.75e-09
+Kurtosis:                       4.513   Cond. No.                         27.5
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 12 lags and without small sample correction
+
+──────────────────────────────────────────────────────────────────────────────
+4. POST-1980 (aumentata)
+──────────────────────────────────────────────────────────────────────────────
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:             inflazione   R-squared:                       0.511
+Model:                            OLS   Adj. R-squared:                  0.509
+Method:                 Least Squares   F-statistic:                     15.54
+Date:                Mon, 04 May 2026   Prob (F-statistic):           2.73e-07
+Time:                        13:15:18   Log-Likelihood:                -1083.0
+No. Observations:                 552   AIC:                             2172.
+Df Residuals:                     549   BIC:                             2185.
+Df Model:                           2                                         
+Covariance Type:                  HAC                                         
+====================================================================================
+                       coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------------
+const                2.1363      0.772      2.766      0.006       0.623       3.650
+disoccupazione      -0.1899      0.122     -1.561      0.119      -0.428       0.049
+inflazione_lag12     0.6639      0.120      5.549      0.000       0.429       0.898
+==============================================================================
+Omnibus:                       84.386   Durbin-Watson:                   0.108
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              214.472
+Skew:                           0.780   Prob(JB):                     2.68e-47
+Kurtosis:                       5.626   Cond. No.                         26.3
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 12 lags and without small sample correction
+
+──────────────────────────────────────────────────────────────────────────────
+5. CHOW TEST — modello con dummy interagite
+──────────────────────────────────────────────────────────────────────────────
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:             inflazione   R-squared:                       0.390
+Model:                            OLS   Adj. R-squared:                  0.387
+Method:                 Least Squares   F-statistic:                     8.171
+Date:                Mon, 04 May 2026   Prob (F-statistic):           1.78e-06
+Time:                        13:15:18   Log-Likelihood:                -2046.2
+No. Observations:                 924   AIC:                             4102.
+Df Residuals:                     919   BIC:                             4127.
+Df Model:                           4                                         
+Covariance Type:                  HAC                                         
+====================================================================================
+                       coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------------
+const                2.2857      1.662      1.375      0.169      -0.971       5.543
+disoccupazione      -0.1663      0.310     -0.537      0.591      -0.773       0.440
+post1980            -0.1049      1.840     -0.057      0.955      -3.711       3.502
+u_x_post            -0.0130      0.329     -0.039      0.969      -0.658       0.632
+inflazione_lag12     0.6330      0.112      5.641      0.000       0.413       0.853
+==============================================================================
+Omnibus:                       90.902   Durbin-Watson:                   0.071
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              371.899
+Skew:                           0.371   Prob(JB):                     1.75e-81
+Kurtosis:                       6.018   Cond. No.                         78.9
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 12 lags and without small sample correction
+
+──────────────────────────────────────────────────────────────────────────────
+TEST DI CHOW (H0: nessun break su intercetta e pendenza nel 1980)
+──────────────────────────────────────────────────────────────────────────────
+F-statistic: 0.068
+p-value:     0.934561
+
+──────────────────────────────────────────────────────────────────────────────
+SINTESI COMPARATA
+──────────────────────────────────────────────────────────────────────────────
+            modello  β disoccupazione  p-value β     R²   N
+      Base (intero)            0.1296     0.4539 0.0060 924
+ Aumentato (intero)           -0.1892     0.1250 0.3887 924
+ Aumentato pre-1980           -0.1240     0.6986 0.2876 372
+Aumentato post-1980           -0.1899     0.1185 0.5110 552
